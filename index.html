@@ -12,9 +12,9 @@
 /* VOICE: museo con energía de estadio; sobrio, con orgullo.
    IDEA: la cartela de museo junto a la camiseta colgada; el dorsal como número de sala.
    PICTURE: la pared de camisetas reales en el inicio; cada ficha, la pieza grande con su cartela.
-   COLOUR and TYPE: negro de la marca, magenta MDF #F3014F, blanco; Barlow Condensed itálica (como el logo) + Barlow.
+   COLOUR and TYPE: negro de la marca, magenta MDF #F3014F para acciones, dorado champán #C9A961 solo para la capa de patrimonio (números, sellos, filetes); Barlow Condensed itálica (como el logo) + Barlow.
    LAYOUT: bandas a todo el ancho, grilla de piezas, ficha en dos columnas que se apilan en el celular. */
-:root{color-scheme:dark;--bg:#0b0b0c;--bg2:#151517;--bg3:#1f1f22;--ink:#f4f4f5;--mute:#a1a1aa;--line:#2c2c30;--mag:#F3014F;--mag2:#ff4d80}
+:root{color-scheme:dark;--bg:#0b0b0c;--bg2:#151517;--bg3:#1f1f22;--ink:#f4f4f5;--mute:#a1a1aa;--line:#2c2c30;--mag:#F3014F;--mag2:#ff4d80;--gold:#C9A961;--gold2:#E6CF94;--goldl:rgba(201,169,97,.35)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -27,7 +27,7 @@ p{margin:0 0 12px}
 .band{padding:clamp(32px,5vw,72px) 0}
 .band.alt{background:var(--bg2)}
 .proto{background:var(--mag);color:#fff;font-size:13px;text-align:center;padding:6px 12px}
-header{position:sticky;top:0;z-index:20;background:rgba(11,11,12,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:rgba(11,11,12,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--goldl)}
 .hd{display:flex;align-items:center;gap:20px;min-height:64px}
 .hd .logo img{height:34px;width:auto}
 nav.main{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
@@ -54,9 +54,9 @@ button,.btn{font:600 16px Barlow;border-radius:10px;cursor:pointer}
 .wall span{position:absolute;left:10px;bottom:8px;font:italic 800 15px "Barlow Condensed";background:rgba(0,0,0,.6);padding:2px 8px;border-radius:6px}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.wall a:nth-child(n+4){display:none}.wall a:nth-child(2){transform:translateY(16px)}}
 /* stats */
-.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--goldl);border:1px solid var(--goldl);border-radius:14px;overflow:hidden}
 .stats div{background:var(--bg);padding:20px 16px}
-.stats b{display:block;font:italic 800 clamp(36px,4vw,52px)/1 "Barlow Condensed";color:var(--mag)}
+.stats b{display:block;font:italic 800 clamp(36px,4vw,52px)/1 "Barlow Condensed";color:var(--gold)}
 .stats span{color:var(--mute);font-size:14px}
 @media(max-width:860px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:420px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -66,23 +66,24 @@ button,.btn{font:600 16px Barlow;border-radius:10px;cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
 .card{text-decoration:none;background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s}
 @media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card .cap{padding:10px 12px 12px}.card .cap h3{font-size:19px}.card .num{font-size:34px}}
-.card:hover{border-color:var(--mag)}
+.card:hover{border-color:var(--gold)}
+.seal{position:absolute;left:10px;top:10px;background:rgba(11,11,12,.78);color:var(--gold2);border:1px solid var(--gold);border-radius:999px;font-size:12px;font-weight:600;padding:3px 10px}
 .card .ph{position:relative;aspect-ratio:4/5;background:var(--bg3)}
 .card .ph img{width:100%;height:100%;object-fit:cover}
 .card .num{position:absolute;right:10px;top:4px;font:italic 800 46px/1 "Barlow Condensed";color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)}
 .card .cap{padding:14px 16px 16px}
 .card .cap h3{font-size:24px}
 .card .cap p{color:var(--mute);font-size:14px;margin:4px 0 0}
-.inv{font-size:12px;color:var(--mute);letter-spacing:.02em}
+.inv{font-size:12px;color:var(--gold);letter-spacing:.02em}
 .disc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .disc a{position:relative;text-decoration:none;border-radius:14px;padding:22px;min-height:150px;background:var(--bg3);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
 .disc a:hover{border-color:var(--mag)}
 .disc a b{font:italic 800 34px/1 "Barlow Condensed"}
 .disc a span{color:var(--mute)}
-.disc a i{position:absolute;right:-6px;bottom:-22px;font:italic 800 120px/1 "Barlow Condensed";color:rgba(243,1,79,.18);font-style:italic}
+.disc a i{position:absolute;right:-6px;bottom:-22px;font:italic 800 120px/1 "Barlow Condensed";color:rgba(201,169,97,.2);font-style:italic}
 @media(max-width:700px){.disc{grid-template-columns:minmax(0,1fr)}}
 .stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.story{text-decoration:none;border-top:3px solid var(--mag);padding-top:14px}
+.story{text-decoration:none;border-top:1px solid var(--gold);padding-top:14px}
 .story h3{font-size:26px;margin-bottom:8px}
 .story p{color:#d4d4d8}
 @media(max-width:860px){.stories{grid-template-columns:minmax(0,1fr)}}
@@ -102,15 +103,15 @@ textarea{min-height:130px;resize:vertical}
 .gal .main{border-radius:16px;overflow:hidden;background:var(--bg3)}
 .gal .main img{width:100%;height:auto}
 .gal .note{color:var(--mute);font-size:13px;margin-top:10px}
-.label{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px);position:relative;overflow:hidden}
-.label .bignum{position:absolute;right:16px;top:-8px;font:italic 800 140px/1 "Barlow Condensed";color:rgba(243,1,79,.16);pointer-events:none}
+.label{background:var(--bg2);border:1px solid var(--goldl);box-shadow:inset 0 3px 0 var(--gold);border-radius:16px;padding:clamp(20px,3vw,32px);position:relative;overflow:hidden}
+.label .bignum{position:absolute;right:16px;top:-8px;font:italic 800 140px/1 "Barlow Condensed";color:rgba(201,169,97,.16);pointer-events:none}
 .label h1{position:relative}
 .label .team{font-size:19px;color:#d4d4d8;margin:6px 0 18px;position:relative}
 dl.f{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0;font-size:15px;position:relative}
 dl.f dt{color:var(--mute)}dl.f dd{margin:0}
-.ex{display:inline-block;font-size:11.5px;color:#fbbf24;border:1px solid rgba(251,191,36,.45);border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.ex{display:inline-block;font-size:11.5px;color:#93c5fd;border:1px dashed rgba(147,197,253,.6);border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:1px;white-space:nowrap}
 .tag{display:inline-block;background:var(--bg3);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;margin:0 6px 6px 0}
-.tag.m{border-color:var(--mag);color:var(--mag2)}
+.tag.m{border-color:var(--gold);color:var(--gold2)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;position:relative}
 .toast{font-size:14px;color:var(--mute);align-self:center}
 .prose{max-width:68ch}
@@ -143,9 +144,9 @@ dl.f dt{color:var(--mute)}dl.f dd{margin:0}
 @media(max-width:860px){.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){.ways{grid-template-columns:minmax(0,1fr)}}
 .vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:10px}
-.vals div{border-top:3px solid var(--mag);padding-top:12px}
+.vals div{border-top:1px solid var(--gold);padding-top:12px}
 @media(max-width:760px){.vals{grid-template-columns:minmax(0,1fr)}}
-footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:28px 0 40px;margin-top:20px}
+footer{border-top:1px solid var(--goldl);color:var(--mute);font-size:14px;padding:28px 0 40px;margin-top:20px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -248,7 +249,7 @@ const ex=(c,k)=>c.ex&&c.ex.includes(k)?`<span class="ex">${esc(t().ex)}</span>`:
 const city=c=>L==="es"?c.city:c.cityEn;
 const byNew=(a,b)=>b.added.localeCompare(a.added);
 
-function card(c){const d=dep(c.dep);return `<a class="card" href="#pieza-${slug(c)}"><div class="ph"><img src="img/${c.img}-sm.webp" alt="${esc(d.name)}, ${esc(tr(TEAM[c.team]))}" loading="lazy"><span class="num">${c.num}</span></div><div class="cap"><h3>${esc(d.name)}</h3><p>${esc(tr(TEAM[c.team]))} · ${esc(c.season)}</p><p class="inv">${c.inv}</p></div></a>`}
+function card(c){const d=dep(c.dep);return `<a class="card" href="#pieza-${slug(c)}"><div class="ph"><img src="img/${c.img}-sm.webp" alt="${esc(d.name)}, ${esc(tr(TEAM[c.team]))}" loading="lazy"><span class="num">${c.num}</span>${c.feat?`<span class="seal">${L==="es"?"Pieza destacada":"Featured piece"}</span>`:""}</div><div class="cap"><h3>${esc(d.name)}</h3><p>${esc(tr(TEAM[c.team]))} · ${esc(c.season)}</p><p class="inv">${c.inv}</p></div></a>`}
 
 function stats(){const s=[CAM.length,new Set(CAM.map(c=>c.dep)).size,new Set(CAM.map(c=>dep(c.dep).pais)).size,new Set(CAM.map(disc)).size,new Set(CAM.map(c=>c.team)).size,new Set(CAM.map(c=>c.pais)).size];return `<div class="stats">${s.map((n,i)=>`<div><b>${n}</b><span>${esc(t().st[i])}</span></div>`).join("")}</div>`}
 
@@ -321,7 +322,7 @@ const o=grp(c=>dep(c.dep).pais,k=>tr(PAIS[k]));const v=grp(c=>c.pais,k=>tr(PAIS[
 const li=(g,sub)=>`<li><div>${esc(g.lab)}<small>${esc(sub(g))}</small></div><a href="#pieza-${slug(g.cs[0])}">${esc(x.piezas(g.cs.length))} →</a></li>`;
 return `<section class="band"><div class="wrap"><h1>${esc(x.munT)}</h1><p class="lead" style="color:var(--mute);margin:10px 0 26px;max-width:62ch">${esc(x.munP)}</p><div class="world">
 <section><h2><span class="k" style="background:var(--mag)"></span>${esc(x.orig)}</h2><p style="color:var(--mute)">${esc(x.origP)}</p><ul>${o.map(g=>li(g,g=>g.cs.map(c=>dep(c.dep).name).join(", "))).join("")}</ul></section>
-<section><h2><span class="k" style="background:#fff"></span>${esc(x.vis)}</h2><p style="color:var(--mute)">${esc(x.visP)}</p><ul>${v.map(g=>li(g,g=>g.cs.map(c=>city(c)+" · "+c.venue).join(" / "))).join("")}</ul></section></div></div></section>`}
+<section><h2><span class="k" style="background:var(--gold)"></span>${esc(x.vis)}</h2><p style="color:var(--mute)">${esc(x.visP)}</p><ul>${v.map(g=>li(g,g=>g.cs.map(c=>city(c)+" · "+c.venue).join(" / "))).join("")}</ul></section></div></div></section>`}
 
 function vSobre(){const x=t();const es=L==="es";return `<section class="band"><div class="wrap prose"><h1>${esc(x.sobreT)}</h1>
 <p style="margin-top:18px">${es?"El Museo del Deporte Femenino nació de una costumbre: al terminar cada partido, su fundadora se acercaba a las jugadoras para conocerlas y contarles su idea. Muchas le entregaron su camiseta. Hoy la colección reúne cerca de 200 piezas de fútbol, hockey sobre césped y handball, de clubes y selecciones de todo el mundo.":"The Women's Sport Museum was born from a habit: after every match, its founder went over to meet the players and tell them about her idea. Many handed her their jersey. Today the collection holds about 200 pieces from football, field hockey and handball, from clubs and national teams around the world."} <span class="ex">${esc(x.ex)}</span></p>

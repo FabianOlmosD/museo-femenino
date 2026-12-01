@@ -7,20 +7,20 @@
 <title>MDF · Museo del Deporte Femenino</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,700;0,800;1,800;1,900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Allura&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: museo digital cinematográfico; un relato que se recorre bajando, con orgullo y silencio.
    IDEA: la sala oscura de un museo: cada pieza iluminada sola, con su dorsal gigante como número de sala.
    PICTURE: portada a pantalla completa con el dorsal enorme en magenta y la camiseta iluminada; lista de nombres gigantes que revelan la pieza.
-   COLOUR and TYPE: negro puro, magenta del logo #F3014F como única luz, blanco; Barlow Condensed en mayúsculas grandes (itálica como el logo) + Barlow.
+   COLOUR and TYPE: negro puro, magenta del logo #F3014F como única luz, blanco; Montserrat 800 en mayúsculas + Allura manuscrita + Barlow (estructura del FIFA Museum digital).
    LAYOUT: secciones a pantalla completa, márgenes amplios, menú a pantalla completa, ficha como capítulos. */
 :root{color-scheme:dark;--bg:#000;--bg2:#0b0b0b;--bg3:#151515;--ink:#fff;--mute:#9a9a9a;--line:#262626;--mag:#F3014F;--mag2:#ff3d75}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}img{display:block;max-width:100%}
-h1,h2,h3,.disp{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;text-transform:uppercase;line-height:.92;margin:0;letter-spacing:-.01em;text-wrap:balance}
-.it{font-style:italic}
+h1,h2,h3,.disp{font-family:Montserrat,Barlow,sans-serif;font-weight:800;text-transform:uppercase;line-height:.92;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.it{font-style:normal}
 .m{color:var(--mag)}
 .wrap{max-width:1320px;margin:0 auto;padding:0 max(5vw,18px)}
 @media(max-width:760px){.proto{display:none}}
@@ -34,7 +34,7 @@ header.solid{background:rgba(0,0,0,.82);backdrop-filter:blur(10px);border-bottom
 .lang{display:flex;gap:2px}
 .lang button{background:none;border:0;color:var(--mute);font:600 14px Barlow,system-ui,sans-serif;padding:8px;min-height:44px;cursor:pointer}
 .lang button.on{color:var(--ink);text-decoration:underline;text-decoration-color:var(--mag);text-underline-offset:6px;text-decoration-thickness:2px}
-.mbtn{display:flex;align-items:center;gap:10px;background:none;border:1px solid rgba(255,255,255,.35);color:var(--ink);font:700 15px "Barlow Condensed",Barlow,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer}
+.mbtn{display:flex;align-items:center;gap:10px;background:none;border:1px solid rgba(255,255,255,.35);color:var(--ink);font:700 15px Montserrat,Barlow,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer}
 .mbtn i{display:block;width:18px;height:2px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
 .mbtn:hover{border-color:var(--mag)}
 /* overlay menu */
@@ -42,25 +42,25 @@ header.solid{background:rgba(0,0,0,.82);backdrop-filter:blur(10px);border-bottom
 .ov.open{transform:none;visibility:visible}
 .ov .hd{width:100%}
 .ovb{flex:1;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:40px;align-items:center;overflow:auto;padding-block:24px}
-.ovn a{display:block;text-decoration:none;font:italic 900 clamp(38px,7vw,86px)/1 "Barlow Condensed",Barlow,system-ui,sans-serif;text-transform:uppercase;color:var(--ink);padding:4px 0;transition:color .2s,transform .2s}
+.ovn a{display:block;text-decoration:none;font:900 clamp(30px,5vw,64px)/1.1 Montserrat,Barlow,system-ui,sans-serif;text-transform:uppercase;color:var(--ink);padding:4px 0;transition:color .2s,transform .2s}
 .ovn a:hover,.ovn a.on{color:var(--mag);transform:translateX(10px)}
 .ova{border-left:1px solid var(--line);padding-left:32px;color:var(--mute)}
 .ova h3{font-size:34px;color:var(--ink);margin-bottom:14px}
 @media(max-width:760px){.ovb{grid-template-columns:minmax(0,1fr)}.ova{border:0;padding:0}}
 button,.btn{cursor:pointer}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;background:var(--mag);color:#fff;border:0;border-radius:999px;font:700 17px "Barlow Condensed",Barlow,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:background .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;background:var(--mag);color:#fff;border:0;border-radius:999px;font:700 17px Montserrat,Barlow,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:background .2s}
 .btn:hover{background:var(--mag2)}
 .btn.ghost{background:none;border:1px solid rgba(255,255,255,.4)}
 .btn.ghost:hover{border-color:var(--mag);color:var(--mag)}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--mag);outline-offset:3px}
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;padding:110px 0 70px}
-.hero .big{position:absolute;right:-2vw;top:50%;transform:translateY(-52%);font:italic 900 clamp(260px,52vw,760px)/.8 "Barlow Condensed",Barlow,system-ui,sans-serif;color:var(--mag);letter-spacing:-.04em;opacity:.95;pointer-events:none;transition:opacity .6s}
+.hero .big{position:absolute;right:-2vw;top:50%;transform:translateY(-52%);font:900 clamp(260px,52vw,760px)/.8 Montserrat,Barlow,system-ui,sans-serif;color:var(--mag);letter-spacing:-.04em;opacity:.95;pointer-events:none;transition:opacity .6s}
 .hero .shirt{position:absolute;right:clamp(10px,12vw,220px);top:50%;transform:translateY(-50%);width:clamp(200px,30vw,430px);aspect-ratio:3/4;border-radius:6px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.8);transition:opacity .6s}
 .hero .shirt img{width:100%;height:100%;object-fit:cover}
 .hero .glow{position:absolute;inset:0;background:radial-gradient(60% 70% at 72% 50%,rgba(243,1,79,.22),transparent 70%),linear-gradient(90deg,#000 0%,rgba(0,0,0,.85) 38%,rgba(0,0,0,0) 70%)}
 .hero .txt{position:relative;z-index:2;max-width:760px}
-.hero h1{font-size:clamp(54px,9vw,132px);font-style:italic;font-weight:900}
+.hero h1{font-size:clamp(54px,9vw,132px);font-style:normal;font-weight:900}
 .hero p{font-size:clamp(18px,1.6vw,21px);color:#d6d6d6;max-width:30em;margin:22px 0 30px}
 .hero .who{font:600 14px Barlow,system-ui,sans-serif;color:var(--mute);margin-top:22px}
 .hero .who b{color:var(--ink)}
@@ -71,25 +71,25 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* sections */
 .sec{padding:clamp(70px,10vw,150px) 0;position:relative}
 .sec.line{border-top:1px solid var(--line)}
-.kick{font:700 15px "Barlow Condensed",Barlow,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mag);margin:0 0 18px}
+.kick{font:700 15px Montserrat,Barlow,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mag);margin:0 0 18px}
 .mani{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,6vw,90px)}
-.mani h2{font-size:clamp(48px,7vw,104px);font-style:italic}
+.mani h2{font-size:clamp(40px,5.4vw,80px);font-style:normal}
 .mani .t p{font-size:clamp(19px,1.7vw,23px);line-height:1.55;color:#d9d9d9;margin:0 0 20px}
 .mani .t p:first-child::first-letter{color:var(--mag)}
 @media(max-width:860px){.mani{grid-template-columns:minmax(0,1fr)}}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
 .stats div{padding:28px 18px 28px 0;border-bottom:1px solid var(--line)}
-.stats b{display:block;font:italic 900 clamp(64px,9vw,128px)/.85 "Barlow Condensed",Barlow,system-ui,sans-serif;color:var(--ink)}
+.stats b{display:block;font:900 clamp(64px,9vw,128px)/.85 Montserrat,Barlow,system-ui,sans-serif;color:var(--ink)}
 .stats div:first-child b{color:var(--mag)}
 .stats span{display:block;margin-top:10px;color:var(--mute);font-size:15px}
 @media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* names list */
 .names{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid var(--line)}
 .names a{position:relative;display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:20px;align-items:center;text-decoration:none;padding:clamp(14px,2vw,22px) 0;border-bottom:1px solid var(--line)}
-.names .n{font:italic 900 clamp(34px,4vw,56px)/1 "Barlow Condensed",Barlow,system-ui,sans-serif;color:var(--mag)}
-.names h3{font-size:clamp(40px,7vw,104px);font-style:italic;font-weight:900;transition:color .25s,transform .35s}
+.names .n{font:900 clamp(34px,4vw,56px)/1 Montserrat,Barlow,system-ui,sans-serif;color:var(--mag)}
+.names h3{font-size:clamp(40px,7vw,104px);font-style:normal;font-weight:900;transition:color .25s,transform .35s}
 .names .meta{display:block;font:500 15px Barlow,system-ui,sans-serif;text-transform:none;color:var(--mute);margin-top:6px;letter-spacing:0;font-style:normal}
-.names .go{font:700 15px "Barlow Condensed",Barlow,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.names .go{font:700 15px Montserrat,Barlow,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
 .names .pv{position:absolute;right:16%;top:50%;width:200px;aspect-ratio:3/4;transform:translateY(-50%) rotate(4deg) scale(.85);opacity:0;pointer-events:none;transition:opacity .3s,transform .4s;z-index:2;border-radius:6px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.7)}
 .names .pv img{width:100%;height:100%;object-fit:cover}
 .names a:hover h3{color:var(--mag);transform:translateX(12px)}
@@ -103,13 +103,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .disc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:30px}
 .disc a{position:relative;text-decoration:none;background:var(--bg2);min-height:260px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;transition:background .3s}
 .disc a:hover{background:var(--mag)}
-.disc a b{font:italic 900 clamp(36px,4vw,54px)/.9 "Barlow Condensed",Barlow,system-ui,sans-serif;text-transform:uppercase;position:relative}
+.disc a b{font:900 clamp(36px,4vw,54px)/.9 Montserrat,Barlow,system-ui,sans-serif;text-transform:uppercase;position:relative}
 .disc a span{color:var(--mute);position:relative;margin-top:8px}.disc a:hover span{color:#fff}
-.disc a i{position:absolute;right:14px;top:-10px;font:italic 900 170px/1 "Barlow Condensed",Barlow,system-ui,sans-serif;color:rgba(255,255,255,.07);font-style:italic}
+.disc a i{position:absolute;right:14px;top:-10px;font:900 170px/1 Montserrat,Barlow,system-ui,sans-serif;color:rgba(255,255,255,.07);font-style:normal}
 @media(max-width:760px){.disc{grid-template-columns:minmax(0,1fr)}.disc a{min-height:170px}}
 /* cta */
 .cta{text-align:center}
-.cta h2{font-size:clamp(52px,9vw,140px);font-style:italic;font-weight:900}
+.cta h2{font-size:clamp(40px,7vw,104px);font-style:normal;font-weight:900}
 .cta p{color:#cfcfcf;max-width:36em;margin:22px auto 32px;font-size:19px}
 /* cards grid */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px}
@@ -117,15 +117,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .card .ph{position:relative;aspect-ratio:3/4;background:var(--bg3);overflow:hidden;border-radius:4px}
 .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .4s;filter:grayscale(.15) brightness(.92)}
 .card:hover .ph img{transform:scale(1.05);filter:none}
-.card .num{position:absolute;left:12px;bottom:4px;font:italic 900 70px/1 "Barlow Condensed",Barlow,system-ui,sans-serif;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.6)}
-.card .seal{position:absolute;right:10px;top:10px;background:var(--mag);color:#fff;font:700 12.5px "Barlow Condensed",Barlow,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
-.card h3{font-size:30px;font-style:italic;font-weight:900;margin-top:14px;transition:color .2s}
+.card .num{position:absolute;left:12px;bottom:4px;font:900 70px/1 Montserrat,Barlow,system-ui,sans-serif;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.card .seal{position:absolute;right:10px;top:10px;background:var(--mag);color:#fff;font:700 12.5px Montserrat,Barlow,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.card h3{font-size:30px;font-style:normal;font-weight:900;margin-top:14px;transition:color .2s}
 .card:hover h3{color:var(--mag)}
 .card p{color:var(--mute);font-size:14.5px;margin:4px 0 0}
 @media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card h3{font-size:22px}.card .num{font-size:48px}}
 /* page head */
 .ph1{padding:140px 0 40px}
-.ph1 h1{font-size:clamp(60px,11vw,170px);font-style:italic;font-weight:900}
+.ph1 h1{font-size:clamp(46px,8vw,120px);font-style:normal;font-weight:900}
 .ph1 p.lead{color:#cfcfcf;font-size:19px;max-width:40em;margin:20px 0 0}
 .filters{display:grid;grid-template-columns:2fr repeat(5,minmax(0,1fr)) auto;gap:10px;margin:34px 0 10px}
 input,select,textarea{font:16px Barlow,system-ui,sans-serif;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:50px;width:100%}
@@ -136,21 +136,21 @@ textarea{min-height:140px;resize:vertical}
 .empty{padding:50px;text-align:center;color:var(--mute);border:1px dashed var(--line)}
 /* piece */
 .ph2{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:40px;padding:110px max(5vw,18px) 60px;max-width:1320px;margin:0 auto}
-.ph2 .bign{position:absolute;left:-1vw;top:50%;transform:translateY(-50%);-webkit-text-stroke:2px rgba(243,1,79,.6);color:transparent!important;font:italic 900 clamp(300px,48vw,700px)/.8 "Barlow Condensed",Barlow,system-ui,sans-serif;color:var(--mag);opacity:.9;pointer-events:none;z-index:0}
+.ph2 .bign{position:absolute;left:-1vw;top:50%;transform:translateY(-50%);-webkit-text-stroke:2px rgba(243,1,79,.6);color:transparent!important;font:900 clamp(300px,48vw,700px)/.8 Montserrat,Barlow,system-ui,sans-serif;color:var(--mag);opacity:.9;pointer-events:none;z-index:0}
 .ph2 .tx{position:relative;z-index:2}
 .ph2 .crumbs{color:var(--mute);font-size:14px;margin-bottom:24px}.ph2 .crumbs a{color:var(--mute)}
-.ph2 h1{font-size:clamp(56px,8vw,120px);font-style:italic;font-weight:900}
-.ph2 .team{font:600 clamp(20px,2vw,26px) "Barlow Condensed",Barlow,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#d6d6d6;margin-top:14px}
+.ph2 h1{font-size:clamp(44px,6vw,92px);font-style:normal;font-weight:900}
+.ph2 .team{font:600 clamp(20px,2vw,26px) Montserrat,Barlow,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#d6d6d6;margin-top:14px}
 .ph2 .im{position:relative;z-index:1;justify-self:center;width:min(100%,520px);border-radius:6px;overflow:hidden;box-shadow:0 50px 100px rgba(0,0,0,.85)}
 .ph2 .im img{width:100%;height:auto}
 @media(max-width:860px){.ph2{grid-template-columns:minmax(0,1fr);min-height:auto;padding-top:100px}.ph2 .bign{top:70px;transform:none;right:-4vw;font-size:80vw}.ph2 .im{order:-1;width:80%}}
 .chap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);padding:clamp(56px,7vw,100px) 0;border-top:1px solid var(--line)}
-.chap h2{font-size:clamp(40px,5vw,72px);font-style:italic;font-weight:900}
+.chap h2{font-size:clamp(40px,5vw,72px);font-style:normal;font-weight:900}
 .chap .c p{font-size:clamp(18px,1.6vw,21px);line-height:1.6;color:#dcdcdc;margin:0 0 16px}
 @media(max-width:860px){.chap{grid-template-columns:minmax(0,1fr)}}
 dl.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin:0}
 dl.f div{border-bottom:1px solid var(--line);padding:14px 0}
-dl.f dt{font:700 13px "Barlow Condensed",Barlow,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+dl.f dt{font:700 13px Montserrat,Barlow,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 dl.f dd{margin:4px 0 0;font-size:18px}
 @media(max-width:520px){dl.f{grid-template-columns:minmax(0,1fr)}}
 .ex{display:inline-block;font-size:11.5px;color:#7dd3fc;border:1px dashed rgba(125,211,252,.6);border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:2px;white-space:nowrap;font-family:Barlow,system-ui,sans-serif;text-transform:none;letter-spacing:0;font-weight:500;font-style:normal}
@@ -161,39 +161,73 @@ dl.f dd{margin:4px 0 0;font-size:18px}
 /* world */
 .world{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
 .world section{background:var(--bg2);padding:clamp(24px,3vw,40px)}
-.world h2{font-size:clamp(34px,4vw,52px);font-style:italic;font-weight:900}
+.world h2{font-size:clamp(34px,4vw,52px);font-style:normal;font-weight:900}
 .world .k{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:12px;vertical-align:4px}
 .world ul{list-style:none;padding:0;margin:20px 0 0}
 .world li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:16px 0}
-.world li b{font:italic 900 26px "Barlow Condensed",Barlow,system-ui,sans-serif;text-transform:uppercase}
+.world li b{font:900 26px Montserrat,Barlow,system-ui,sans-serif;text-transform:uppercase}
 .world li small{display:block;color:var(--mute);font-size:14px}
 .world li a{color:var(--mag2);white-space:nowrap;font-weight:600}
 @media(max-width:760px){.world{grid-template-columns:minmax(0,1fr)}}
 /* forms */
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:820px}
-.form label{display:grid;gap:8px;font:700 14px "Barlow Condensed",Barlow,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#cfcfcf}
+.form label{display:grid;gap:8px;font:700 14px Montserrat,Barlow,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#cfcfcf}
 .form .full{grid-column:1/-1}
 .form .hint{color:var(--mute);font:400 13px Barlow,system-ui,sans-serif;text-transform:none;letter-spacing:0}
 @media(max-width:600px){.form{grid-template-columns:minmax(0,1fr)}}
 .ok{border:1px solid var(--mag);border-radius:12px;padding:18px;max-width:820px;margin-top:18px}
 .ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:10px 0 50px}
 .ways div{background:var(--bg2);padding:24px}
-.ways b{display:block;font:italic 900 30px/1 "Barlow Condensed",Barlow,system-ui,sans-serif;text-transform:uppercase;margin-bottom:10px}
+.ways b{display:block;font:900 30px/1 Montserrat,Barlow,system-ui,sans-serif;text-transform:uppercase;margin-bottom:10px}
 .ways b::before{content:"";display:block;width:28px;height:3px;background:var(--mag);margin-bottom:16px}
 .ways span{color:var(--mute);font-size:15.5px}
 @media(max-width:860px){.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){.ways{grid-template-columns:minmax(0,1fr)}}
-.prose{max-width:70ch}.prose h2{font-size:clamp(36px,4vw,56px);font-style:italic;font-weight:900;margin:56px 0 16px}.prose p{font-size:19px;color:#dcdcdc}
+.prose{max-width:70ch}.prose h2{font-size:clamp(36px,4vw,56px);font-style:normal;font-weight:900;margin:56px 0 16px}.prose p{font-size:19px;color:#dcdcdc}
 .vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:10px}
-.vals div{border-top:3px solid var(--mag);padding-top:14px}.vals h3{font-size:30px;font-style:italic;margin-bottom:8px}
+.vals div{border-top:3px solid var(--mag);padding-top:14px}.vals h3{font-size:30px;font-style:normal;margin-bottom:8px}
 @media(max-width:760px){.vals{grid-template-columns:minmax(0,1fr)}}
 footer{border-top:1px solid var(--line);padding:70px 0 90px}
 .ft{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:40px;align-items:end}
-.ft h2{font-size:clamp(40px,6vw,88px);font-style:italic;font-weight:900}
+.ft h2{font-size:clamp(32px,4.4vw,64px);font-style:normal;font-weight:900}
 .ft nav{display:flex;flex-direction:column;gap:6px}
 .ft nav a{text-decoration:none;color:var(--mute)}.ft nav a:hover{color:var(--mag)}
 .ft small{display:block;color:var(--mute);margin-top:40px;grid-column:1/-1}
 @media(max-width:760px){.ft{grid-template-columns:minmax(0,1fr)}}
+
+/* FIFA-like layer */
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.badge{border-left:1px solid rgba(255,255,255,.4);padding-left:14px;font:700 11px/1.15 Montserrat,Barlow,sans-serif;text-transform:uppercase;color:var(--mag)}.badge b{display:block;font-size:20px;line-height:1;font-weight:900}
+.globe{width:20px;height:20px;color:#bbb;margin-right:4px}.lang{align-items:center}
+.hb{background:none;border:0;width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 6px;cursor:pointer}.hb i{display:block;height:2px;background:var(--mag)}
+.hero2{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:#000}
+.bgc{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.bgc img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1) brightness(.55);-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)}
+.bgc .p1{filter:grayscale(1) contrast(1.1) brightness(.75)}
+.wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:900 clamp(260px,44vw,640px)/1 Montserrat,sans-serif;color:rgba(255,255,255,.05);letter-spacing:-.04em;pointer-events:none}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.15) 40%,rgba(0,0,0,.35) 70%,#000 100%)}
+.ttl{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center;margin-top:20px}
+.ttl .sm{font:800 clamp(40px,7vw,104px)/.9 Montserrat,sans-serif;color:var(--mag);text-transform:uppercase}
+.ttl .lg{font:800 clamp(52px,12.5vw,190px)/.86 Montserrat,sans-serif;color:var(--mag);text-transform:uppercase;letter-spacing:-.02em}
+.ttl .scr{font:400 clamp(38px,6.4vw,96px)/1 Allura,cursive;color:#fff;margin-top:-.42em;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.hbot{position:absolute;left:0;right:0;bottom:44px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.tag2{font:800 clamp(16px,1.7vw,22px)/1.3 Montserrat,sans-serif;text-transform:uppercase;max-width:30ch;margin:0}
+.down{font:800 clamp(13px,1.2vw,16px)/1.3 Montserrat,sans-serif;text-transform:uppercase;text-align:right;text-decoration:none;border-right:2px solid var(--mag);padding:6px 16px 18px 0}
+@media(max-width:700px){.ttl .sm{font-size:10vw}.ttl .lg{font-size:14.5vw}.ttl .scr{font-size:11vw}.bgc .p1{filter:grayscale(1) brightness(.45)}.bgc{grid-template-columns:minmax(0,1fr)}.bgc .p0,.bgc .p2{display:none}.bgc img{-webkit-mask-image:none;mask-image:none}.hbot{flex-direction:column;align-items:flex-start;bottom:28px}.down{display:none}.badge{display:none}}
+.dual{display:flex;flex-direction:column}.dual span{color:var(--mag)}.dual em{font:400 clamp(44px,5.6vw,84px)/1 Allura,cursive;text-transform:none;color:#fff;margin-top:-.15em}
+.sech{font-size:clamp(36px,5vw,72px);margin-bottom:34px}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pc{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:#111;text-decoration:none;border-radius:4px}
+.pc img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.7);transition:filter .5s,transform .7s}
+.pc:hover img{filter:none;transform:scale(1.05)}
+.pc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.92))}
+.pn{position:absolute;right:14px;top:6px;z-index:1;font:900 86px/1 Montserrat,sans-serif;color:rgba(255,255,255,.18)}
+.pf{position:absolute;left:22px;right:22px;bottom:22px;z-index:2;display:flex;flex-direction:column;gap:10px}
+.pf h3{font-size:clamp(26px,2.6vw,38px);color:#fff;transition:color .3s}
+.pf span{font:800 14px Montserrat,sans-serif;text-transform:uppercase;color:var(--mag)}
+.pc:hover h3{color:var(--mag)}
+.pc.soon{background:repeating-linear-gradient(135deg,#0c0c0c 0 12px,#111 12px 24px);border:1px solid var(--line)}.pc.soon::after{display:none}.pc.soon h3{color:#444}.pc.soon .pf span{color:var(--mute)}
+@media(max-width:900px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pn{font-size:56px}.pf{left:14px;right:14px;bottom:14px}}
 .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
@@ -202,8 +236,8 @@ footer{border-top:1px solid var(--line);padding:70px 0 90px}
 <body>
 <div class="proto" id="proto"></div>
 <header id="hdr"><div class="wrap hd">
-  <a class="logo" href="#inicio" aria-label="MDF inicio"><img src="img/logo-mdf.png" alt="MDF Museo del Deporte Femenino" width="93" height="36"></a>
-  <div class="hr"><div class="lang" role="group" aria-label="Idioma / Language"><button id="l-es" type="button">ES</button><button id="l-en" type="button">EN</button></div><button class="mbtn" id="mopen" type="button" aria-expanded="false" aria-controls="ov"><i></i><span id="mlab">Menú</span></button></div>
+  <a class="logo" href="#inicio" aria-label="MDF inicio"><img src="img/logo-mdf.png" alt="MDF Museo del Deporte Femenino" width="93" height="36"><span class="badge"><b>MDF</b>Museo<br>digital</span></a>
+  <div class="hr"><div class="lang" role="group" aria-label="Idioma / Language"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><button id="l-es" type="button">ES</button><button id="l-en" type="button">EN</button></div><button class="hb" id="mopen" type="button" aria-expanded="false" aria-controls="ov" aria-label="Menú"><i></i><i></i><i></i><span id="mlab" hidden>Menú</span></button></div>
 </div></header>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Menú">
   <div class="wrap hd"><a class="logo" href="#inicio"><img src="img/logo-mdf.png" alt="MDF" width="93" height="36"></a><button class="mbtn" id="mclose" type="button"><span id="mclab">Cerrar</span></button></div>
@@ -216,11 +250,11 @@ footer{border-top:1px solid var(--line);padding:70px 0 90px}
 {
 const T={
 es:{proto:"Prototipo para revisión · datos «ejemplo» provisorios",menu:"Menú",close:"Cerrar",nav:{inicio:"Inicio",coleccion:"La colección",deportes:"Deportes",mundo:"El museo en el mundo",sobre:"Sobre el museo",colabora:"Colaborá",contacto:"Contacto"},
-heroT:"Cada camiseta guarda una historia",heroP:"Un museo digital que preserva la memoria del deporte femenino a través de las camisetas que su fundadora consiguió, una por una, en estadios de todo el mundo.",heroB:"Recorrer la colección",scroll:"Bajá para explorar",ahora:"En sala",
+heroT:"Cada camiseta guarda una historia",h1a:"Las",h1b:"Camisetas",h1c:"que hicieron historia",h1d:"Descubrí a las jugadoras detrás de cada camiseta.",maniS:"un legado que se cuenta",heroP:"Un museo digital que preserva la memoria del deporte femenino a través de las camisetas que su fundadora consiguió, una por una, en estadios de todo el mundo.",heroB:"Recorrer la colección",scroll:"Bajá para explorar",ahora:"En sala",
 maniK:"El Museo del Deporte Femenino",maniT:"Más que una camiseta",
 mani:["Una camiseta es lo que queda cuando termina el partido: el sudor, el número, el escudo, el instante en que una jugadora decidió entregarla. Cada pieza del MDF fue recibida en mano, después de un encuentro, en una cancha de algún lugar del mundo.","El museo nace para que esas historias no se pierdan. Para documentar a las deportistas que abrieron camino y a las que lo están abriendo hoy, y para que cualquier persona, en cualquier país, pueda recorrerlas."],
 st:["camisetas","deportistas","países representados","disciplinas","clubes y selecciones","países visitados"],
-descK:"La colección",descT:"Descubrí a las jugadoras",explorar:"Explorar",soonT:"Próximamente",soonP:"Nuevas piezas en camino",
+descK:"La colección",descT:"Descubrí a las jugadoras",explorar:"Explorar",soonT:"Próximamente",soonP:"Nuevas piezas en 2027",
 discK:"Disciplinas",discT:"Tres deportes, un mismo legado",piezas:n=>n===1?"1 pieza":n+" piezas",prox:"Próximamente",
 ctaT:"Sumá tu historia",ctaP:"Deportistas, clubes, federaciones y personas pueden donar camisetas, compartir relatos y aportar documentación al patrimonio del museo.",ctaB:"Colaborá con el museo",
 footT:"Viví la historia del deporte femenino",
@@ -239,11 +273,11 @@ sentT:"¡Gracias! En el prototipo el mensaje no se envía; en el sitio final lle
 contT:"Contacto",contP:"Consultas generales, prensa, propuestas institucionales y solicitudes de colaboración.",ctipos:["Consulta general","Prensa","Propuesta institucional","Colaboración"],motivo:"Motivo",redes:"Redes sociales",redesP:"Instagram, X, TikTok y YouTube del museo: enlaces a definir.",
 copy:"© 2026 MDF · Museo del Deporte Femenino"},
 en:{proto:"Prototype for review · «sample» data is provisional",menu:"Menu",close:"Close",nav:{inicio:"Home",coleccion:"The collection",deportes:"Sports",mundo:"The museum in the world",sobre:"About",colabora:"Contribute",contacto:"Contact"},
-heroT:"Every jersey holds a story",heroP:"A digital museum preserving the memory of women's sport through the jerseys its founder collected, one by one, in stadiums around the world.",heroB:"Explore the collection",scroll:"Scroll to explore",ahora:"On display",
+heroT:"Every jersey holds a story",h1a:"The",h1b:"Jerseys",h1c:"that made history",h1d:"Discover the players behind every jersey.",maniS:"a legacy worth telling",heroP:"A digital museum preserving the memory of women's sport through the jerseys its founder collected, one by one, in stadiums around the world.",heroB:"Explore the collection",scroll:"Scroll to explore",ahora:"On display",
 maniK:"The Women's Sport Museum",maniT:"More than a jersey",
 mani:["A jersey is what remains when the match is over: the sweat, the number, the crest, the moment a player chose to hand it over. Every MDF piece was received in person, after a match, on a pitch somewhere in the world.","The museum exists so these stories are not lost. To document the athletes who opened the way and those opening it today, and so anyone, in any country, can explore them."],
 st:["jerseys","athletes","countries represented","sports","clubs and national teams","countries visited"],
-descK:"The collection",descT:"Discover the players",explorar:"Explore",soonT:"Coming soon",soonP:"New pieces on the way",
+descK:"The collection",descT:"Discover the players",explorar:"Explore",soonT:"Coming soon",soonP:"New pieces in 2027",
 discK:"Sports",discT:"Three sports, one legacy",piezas:n=>n===1?"1 piece":n+" pieces",prox:"Coming soon",
 ctaT:"Add your story",ctaP:"Athletes, clubs, federations and individuals can donate jerseys, share stories and provide documents for the museum's heritage.",ctaB:"Contribute to the museum",
 footT:"Live the history of women's sport",
@@ -315,16 +349,15 @@ function card(c){const d=dep(c.dep);return `<a class="card rv" href="#pieza-${sl
 function statsVals(){return [CAM.length,new Set(CAM.map(c=>c.dep)).size,new Set(CAM.map(c=>dep(c.dep).pais)).size,new Set(CAM.map(disc)).size,new Set(CAM.map(c=>c.team)).size,new Set(CAM.map(c=>c.pais)).size]}
 
 function vInicio(){const x=t();const order=[...CAM].sort(byNew);const c0=order[0];const d0=dep(c0.dep);const s=statsVals();
-return `<section class="hero" id="hero"><div class="big" id="hbig" aria-hidden="true">${c0.num}</div><a class="shirt" id="hshirt" href="#pieza-${slug(c0)}" aria-label="${esc(d0.name)}"><img id="himg" src="img/${c0.img}.webp" alt=""></a><div class="glow"></div>
-<div class="wrap" style="width:100%"><div class="txt"><h1>${esc(x.heroT)}</h1><p>${esc(x.heroP)}</p><a class="btn" href="#coleccion">${esc(x.heroB)} →</a><p class="who" id="hwho">${esc(x.ahora)}: <b>${esc(d0.name)}</b> · ${esc(tr(TEAM[c0.team]))}</p></div></div>
-<div class="scroll">${esc(x.scroll)}<i></i></div></section>
-<section class="sec line"><div class="wrap mani"><div class="rv"><p class="kick">${esc(x.maniK)}</p><h2>${esc(x.maniT)}</h2></div><div class="t rv">${x.mani.map(p=>`<p>${esc(p)}</p>`).join("")}</div></div>
+return `<section class="hero2" id="hero"><div class="bgc" aria-hidden="true">${order.slice(0,3).map((c,i)=>`<img class="p${i}" src="img/${c.img}.webp" alt="">`).join("")}</div><div class="wm" aria-hidden="true">MDF</div><div class="shade"></div>
+<div class="ttl"><span class="sm">${esc(x.h1a)}</span><span class="lg">${esc(x.h1b)}</span><span class="scr">${esc(x.h1c)}</span></div>
+<div class="wrap hbot"><p class="tag2">${esc(x.h1d)}</p><a class="down" href="#intro">${esc(x.scroll).replace(" ","<br>")}</a></div></section>
+<section class="sec" id="intro"><div class="wrap mani"><div class="rv"><p class="kick">${esc(x.maniK)}</p><h2 class="dual"><span>${esc(x.maniT)}</span><em>${esc(x.maniS)}</em></h2></div><div class="t rv">${x.mani.map(p=>`<p>${esc(p)}</p>`).join("")}</div></div>
 <div class="wrap" style="margin-top:clamp(50px,7vw,100px)"><div class="stats rv">${s.map((n,i)=>`<div><b>${n}</b><span>${esc(x.st[i])}</span></div>`).join("")}</div></div></section>
-<section class="sec line"><div class="wrap"><p class="kick rv">${esc(x.descK)}</p><h2 class="rv" style="font-size:clamp(46px,7vw,104px);font-style:italic;font-weight:900">${esc(x.descT)}</h2>
-<ul class="names">${order.map(c=>{const d=dep(c.dep);return `<li class="rv"><a href="#pieza-${slug(c)}"><span class="n">${c.num}</span><span class="th"><img src="img/${c.img}-sm.webp" alt="" loading="lazy"></span><div><h3>${esc(short(d.name))}<span class="meta">${esc(tr(TEAM[c.team]))} · ${esc(c.season)}</span></h3></div><span class="go">${esc(x.explorar)} →</span><span class="pv"><img src="img/${c.img}-sm.webp" alt="" loading="lazy"></span></a></li>`}).join("")}
-<li class="soon rv"><a href="#coleccion" tabindex="-1"><span class="n" style="color:#333">··</span><span class="th"></span><div><h3>${esc(x.soonT)}<span class="meta">${esc(x.soonP)}</span></h3></div></a></li></ul>
+<section class="sec line"><div class="wrap"><h2 class="rv sech">${esc(x.descT)}</h2>
+<div class="pgrid">${order.map(c=>{const d=dep(c.dep);return `<a class="pc rv" href="#pieza-${slug(c)}"><img src="img/${c.img}-sm.webp" alt="${esc(d.name)}"><span class="pn">${c.num}</span><span class="pf"><h3>${esc(short(d.name))}</h3><span>${esc(x.explorar)} →</span></span></a>`}).join("")}<div class="pc soon rv"><span class="pf"><h3>${esc(x.soonT)}</h3><span>${esc(x.soonP)}</span></span></div></div>
 <div class="actions" style="margin-top:40px"><a class="btn ghost" href="#coleccion">${esc(x.heroB)} →</a></div></div></section>
-<section class="sec line"><div class="wrap"><p class="kick rv">${esc(x.discK)}</p><h2 class="rv" style="font-size:clamp(42px,6vw,88px);font-style:italic;font-weight:900">${esc(x.discT)}</h2>${discTiles()}</div></section>
+<section class="sec line"><div class="wrap"><p class="kick rv">${esc(x.discK)}</p><h2 class="rv" style="font-size:clamp(42px,6vw,88px);font-style:normal;font-weight:900">${esc(x.discT)}</h2>${discTiles()}</div></section>
 <section class="sec line"><div class="wrap cta rv"><h2>${esc(x.ctaT).replace(/(\S+)$/,'<span class="m">$1</span>')}</h2><p>${esc(x.ctaP)}</p><a class="btn" href="#colabora">${esc(x.ctaB)} →</a></div></section>`}
 let heroTimer=null;
 function bindHero(){clearInterval(heroTimer);const order=[...CAM].sort(byNew);let i=0;const big=document.getElementById("hbig"),img=document.getElementById("himg"),sh=document.getElementById("hshirt"),who=document.getElementById("hwho");if(!big)return;
@@ -411,7 +444,7 @@ function bindForm(){const fm=document.getElementById("frm");if(!fm)return;fm.add
 function vColabora(){const x=t();return `<section class="wrap ph1"><h1>${esc(x.colaT)}</h1><p class="lead">${esc(x.colaP)}</p></section><section class="wrap" style="padding-bottom:90px">
 <div class="ways">${x.ways.map(w=>`<div class="rv"><b>${esc(w[0])}</b><span>${esc(w[1])}</span></div>`).join("")}</div>${formFields([x.ff.tipo,x.tipos,true])}</section>`}
 function vContacto(){const x=t();return `<section class="wrap ph1"><h1>${esc(x.contT)}</h1><p class="lead">${esc(x.contP)}</p></section><section class="wrap" style="padding-bottom:90px">${formFields([x.motivo,x.ctipos,false])}
-<h2 style="margin-top:56px;font-size:44px;font-style:italic">${esc(x.redes)}</h2><p style="color:var(--mute);margin-top:10px">${esc(x.redesP)}</p></section>`}
+<h2 style="margin-top:56px;font-size:44px;font-style:normal">${esc(x.redes)}</h2><p style="color:var(--mute);margin-top:10px">${esc(x.redesP)}</p></section>`}
 
 const NAV=["inicio","coleccion","deportes","mundo","sobre","colabora","contacto"];
 const ov=document.getElementById("ov"),mo=document.getElementById("mopen"),mc=document.getElementById("mclose");

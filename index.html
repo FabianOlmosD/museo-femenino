@@ -1,13 +1,366 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/mdf.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MDF</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/logo-mdf.png">
+<title>MDF · Museo del Deporte Femenino</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: museo con energía de estadio; sobrio, con orgullo.
+   IDEA: la cartela de museo junto a la camiseta colgada; el dorsal como número de sala.
+   PICTURE: la pared de camisetas reales en el inicio; cada ficha, la pieza grande con su cartela.
+   COLOUR and TYPE: negro de la marca, magenta MDF #F3014F, blanco; Barlow Condensed itálica (como el logo) + Barlow.
+   LAYOUT: bandas a todo el ancho, grilla de piezas, ficha en dos columnas que se apilan en el celular. */
+:root{color-scheme:dark;--bg:#0b0b0c;--bg2:#151517;--bg3:#1f1f22;--ink:#f4f4f5;--mute:#a1a1aa;--line:#2c2c30;--mag:#F3014F;--mag2:#ff4d80}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3,.disp{font-family:"Barlow Condensed",Barlow,sans-serif;font-style:italic;font-weight:800;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,64px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:24px}
+p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(32px,5vw,72px) 0}
+.band.alt{background:var(--bg2)}
+.proto{background:var(--mag);color:#fff;font-size:13px;text-align:center;padding:6px 12px}
+header{position:sticky;top:0;z-index:20;background:rgba(11,11,12,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:20px;min-height:64px}
+.hd .logo img{height:34px;width:auto}
+nav.main{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav.main a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;color:var(--mute);font-weight:500;font-size:15px}
+nav.main a:hover{color:var(--ink)}
+nav.main a.on{color:var(--ink);background:var(--bg3)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.lang button{background:none;border:0;color:var(--mute);font:600 14px Barlow;padding:8px 12px;min-height:40px;cursor:pointer}
+.lang button.on{background:var(--ink);color:var(--bg)}
+@media(max-width:760px){.hd{flex-wrap:wrap;gap:8px;padding-top:8px}nav.main{order:3;flex-basis:100%;margin:0 -8px}.hd .logo{flex:1}}
+button,.btn{font:600 16px Barlow;border-radius:10px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;background:var(--mag);color:#fff;border:0;text-decoration:none}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--mag2);outline-offset:2px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lead{font-size:19px;color:#d4d4d8;max-width:34em;margin:18px 0 26px}
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.wall a{position:relative;border-radius:12px;overflow:hidden;background:var(--bg3);aspect-ratio:3/4}
+.wall a:nth-child(2){transform:translateY(28px)}.wall a:nth-child(5){transform:translateY(28px)}
+.wall img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.wall a:hover img{transform:scale(1.04)}
+.wall .more{display:flex;flex-direction:column;justify-content:flex-end;padding:14px;background:var(--mag);text-decoration:none}.wall .more b{font:italic 800 64px/1 "Barlow Condensed"}.wall .more em{font-style:normal;font-weight:600}
+.wall span{position:absolute;left:10px;bottom:8px;font:italic 800 15px "Barlow Condensed";background:rgba(0,0,0,.6);padding:2px 8px;border-radius:6px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.wall a:nth-child(n+4){display:none}.wall a:nth-child(2){transform:translateY(16px)}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stats div{background:var(--bg);padding:20px 16px}
+.stats b{display:block;font:italic 800 clamp(36px,4vw,52px)/1 "Barlow Condensed";color:var(--mag)}
+.stats span{color:var(--mute);font-size:14px}
+@media(max-width:860px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sechead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.sechead a{color:var(--mag2);font-weight:600;text-decoration:none}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{text-decoration:none;background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card .cap{padding:10px 12px 12px}.card .cap h3{font-size:19px}.card .num{font-size:34px}}
+.card:hover{border-color:var(--mag)}
+.card .ph{position:relative;aspect-ratio:4/5;background:var(--bg3)}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .num{position:absolute;right:10px;top:4px;font:italic 800 46px/1 "Barlow Condensed";color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.card .cap{padding:14px 16px 16px}
+.card .cap h3{font-size:24px}
+.card .cap p{color:var(--mute);font-size:14px;margin:4px 0 0}
+.inv{font-size:12px;color:var(--mute);letter-spacing:.02em}
+.disc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.disc a{position:relative;text-decoration:none;border-radius:14px;padding:22px;min-height:150px;background:var(--bg3);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.disc a:hover{border-color:var(--mag)}
+.disc a b{font:italic 800 34px/1 "Barlow Condensed"}
+.disc a span{color:var(--mute)}
+.disc a i{position:absolute;right:-6px;bottom:-22px;font:italic 800 120px/1 "Barlow Condensed";color:rgba(243,1,79,.18);font-style:italic}
+@media(max-width:700px){.disc{grid-template-columns:minmax(0,1fr)}}
+.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.story{text-decoration:none;border-top:3px solid var(--mag);padding-top:14px}
+.story h3{font-size:26px;margin-bottom:8px}
+.story p{color:#d4d4d8}
+@media(max-width:860px){.stories{grid-template-columns:minmax(0,1fr)}}
+.cta{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:center;background:var(--mag);color:#fff;border-radius:18px;padding:clamp(24px,4vw,48px)}
+.cta .btn{background:#fff;color:#0b0b0c}
+@media(max-width:760px){.cta{grid-template-columns:minmax(0,1fr)}}
+/* collection */
+.filters{display:grid;grid-template-columns:2fr repeat(5,minmax(0,1fr)) auto;gap:10px;margin:22px 0 10px}
+input,select,textarea{font:16px Barlow;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;width:100%}
+textarea{min-height:130px;resize:vertical}
+@media(max-width:1000px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+.count{color:var(--mute);margin:8px 0 18px}
+.empty{padding:40px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
+/* piece */
+.crumbs{color:var(--mute);font-size:14px;margin-bottom:18px}.crumbs a{color:var(--mute)}
+.piece{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start}
+.gal .main{border-radius:16px;overflow:hidden;background:var(--bg3)}
+.gal .main img{width:100%;height:auto}
+.gal .note{color:var(--mute);font-size:13px;margin-top:10px}
+.label{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px);position:relative;overflow:hidden}
+.label .bignum{position:absolute;right:16px;top:-8px;font:italic 800 140px/1 "Barlow Condensed";color:rgba(243,1,79,.16);pointer-events:none}
+.label h1{position:relative}
+.label .team{font-size:19px;color:#d4d4d8;margin:6px 0 18px;position:relative}
+dl.f{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0;font-size:15px;position:relative}
+dl.f dt{color:var(--mute)}dl.f dd{margin:0}
+.ex{display:inline-block;font-size:11.5px;color:#fbbf24;border:1px solid rgba(251,191,36,.45);border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.tag{display:inline-block;background:var(--bg3);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;margin:0 6px 6px 0}
+.tag.m{border-color:var(--mag);color:var(--mag2)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;position:relative}
+.toast{font-size:14px;color:var(--mute);align-self:center}
+.prose{max-width:68ch}
+.prose h2{margin:34px 0 12px}
+.prose p{font-size:17px;color:#e4e4e7}
+@media(max-width:860px){.piece{grid-template-columns:minmax(0,1fr)}}
+.ath{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:32px;align-items:start}
+@media(max-width:760px){.ath{grid-template-columns:minmax(0,1fr)}}
+/* world */
+.world{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.world section{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:24px}
+.world h2{font-size:30px;margin-bottom:6px}
+.world .k{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.world ul{list-style:none;padding:0;margin:16px 0 0}
+.world li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:12px 0}
+.world li small{display:block;color:var(--mute)}
+.world li a{color:var(--mag2);white-space:nowrap}
+@media(max-width:760px){.world{grid-template-columns:minmax(0,1fr)}}
+/* forms */
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px}
+.form label{display:grid;gap:6px;font-weight:500;font-size:15px}
+.form .full{grid-column:1/-1}
+.form .hint{color:var(--mute);font-size:13px;font-weight:400}
+@media(max-width:600px){.form{grid-template-columns:minmax(0,1fr)}}
+.ok{border:1px solid var(--mag);border-radius:12px;padding:16px;max-width:760px;margin-top:16px}
+.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0 36px}
+.ways div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px}
+.ways b{display:block;font:italic 800 24px/1.05 "Barlow Condensed";margin-bottom:6px}
+.ways span{color:var(--mute);font-size:15px}
+@media(max-width:860px){.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.ways{grid-template-columns:minmax(0,1fr)}}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:10px}
+.vals div{border-top:3px solid var(--mag);padding-top:12px}
+@media(max-width:760px){.vals{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:28px 0 40px;margin-top:20px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="proto" id="proto"></div>
+<header><div class="wrap hd">
+  <a class="logo" href="#inicio" aria-label="MDF inicio"><img src="img/logo-mdf.png" alt="MDF Museo del Deporte Femenino" width="88" height="34"></a>
+  <nav class="main" id="nav"></nav>
+  <div class="lang" role="group" aria-label="Idioma / Language"><button id="l-es" type="button">ES</button><button id="l-en" type="button">EN</button></div>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap"><span id="foot"></span><span>© MDF 2026</span></div></footer>
+
+<script>
+{
+const T={
+es:{proto:"Prototipo para revisión. Los datos marcados como «ejemplo» son provisorios.",nav:{inicio:"Inicio",coleccion:"La colección",deportes:"Deportes",mundo:"El museo en el mundo",sobre:"Sobre el museo",colabora:"Colaborá",contacto:"Contacto"},
+heroT:"Cada camiseta guarda una historia",heroP:"El Museo del Deporte Femenino preserva y cuenta la historia de las deportistas a través de las camisetas que la fundadora consiguió, una por una, en estadios de todo el mundo.",heroB:"Recorrer la colección",heroB2:"Colaborá con el museo",
+st:["camisetas","deportistas","países representados","disciplinas","clubes y selecciones","países visitados"],
+destacadas:"Camisetas destacadas",ultimas:"Últimas incorporaciones",verTodas:"Ver toda la colección",discT:"Disciplinas",piezas:n=>n===1?"1 pieza":n+" piezas",prox:"Próximamente",histT:"Historias detrás de las camisetas",leer:"Leer la ficha",
+ctaT:"¿Tenés una camiseta, una historia o una foto?",ctaP:"Deportistas, clubes, federaciones y personas pueden sumar piezas, relatos y documentación al patrimonio del museo.",
+colT:"La colección",colP:"Todas las piezas del museo. Buscá por deportista, equipo o país, y filtrá por disciplina, nacionalidad, equipo, año y competición.",q:"Buscar deportista, equipo o país",all:{disc:"Todas las disciplinas",pais:"Todas las nacionalidades",team:"Todos los equipos",year:"Todos los años",comp:"Todas las competiciones"},sort:{new:"Más recientes",old:"Más antiguas"},res:n=>n===1?"1 camiseta":n+" camisetas",none:"No hay camisetas con esos filtros.",clear:"Limpiar filtros",
+f:{dep:"Deportista",nac:"Nacionalidad",disc:"Disciplina",team:"Club o selección",num:"Dorsal",pos:"Posición",season:"Temporada",comp:"Competición",acq:"Fecha de adquisición",where:"Dónde se consiguió",venue:"Estadio o recinto",type:"Tipo de pieza",inv:"Inventario",added:"Incorporada al museo"},
+ex:"ejemplo",bio:"Sobre la deportista",hist:"Cómo llegó al museo",rel:"Piezas relacionadas",share:"Copiar enlace",copied:"Enlace copiado",copyFail:"Copiá el enlace desde la barra del navegador",verDep:"Ver ficha de la deportista",fotoNota:"Foto del museo. Frente, detalles y foto con la deportista: pendientes de carga.",
+depCam:"Camisetas en el museo",clubActual:"Club actual",nacida:"Nacimiento",
+depT:"Deportes",depP:"Las disciplinas del museo. Se pueden sumar nuevas desde el panel, sin tocar el código.",depNone:"Todavía no hay piezas de esta disciplina. ¿Tenés una camiseta para donar?",
+munT:"El museo en el mundo",munP:"Dos geografías distintas: de dónde vienen las deportistas y dónde las conoció la fundadora. En la versión final, ambas capas van en un mapa interactivo.",orig:"Origen de las piezas",origP:"Nacionalidad de las deportistas",vis:"Lugares visitados",visP:"Ciudades y estadios donde se consiguieron",ver:"Ver piezas",
+sobreT:"Sobre el museo",
+colaT:"Colaborá con el museo",colaP:"El museo crece con cada camiseta, cada historia y cada documento. Si sos deportista, club, selección, federación, representante o institución, o si tenés material para aportar, escribinos.",
+ways:[["Donar una camiseta","Usada en partido, firmada o entregada por la deportista."],["Compartir una historia","Relatos de encuentros, viajes y competencias."],["Aportar documentación","Fotos, videos, programas de partido, certificados."],["Colaborar institucionalmente","Clubes, federaciones, exposiciones y alianzas."]],
+ff:{name:"Nombre",mail:"Correo electrónico",pais:"País",inst:"Institución o equipo",tipo:"Tipo de colaboración",msg:"Mensaje",fotos:"Fotografías adjuntas",fotosH:"Opcional. Hasta 5 imágenes.",send:"Enviar",opt:"Opcional"},
+tipos:["Donar una camiseta","Compartir una historia","Aportar documentación","Colaboración institucional","Otro"],
+sentT:"¡Gracias! En el prototipo el mensaje no se envía; en el sitio final llega al panel del museo.",
+contT:"Contacto",contP:"Consultas generales, prensa, propuestas institucionales y solicitudes de colaboración.",ctipos:["Consulta general","Prensa","Propuesta institucional","Colaboración"],motivo:"Motivo",redes:"Redes sociales",redesP:"Instagram, X, TikTok y YouTube del museo: enlaces a definir.",
+foot:"MDF · Museo del Deporte Femenino"},
+en:{proto:"Prototype for review. Data marked «sample» is provisional.",nav:{inicio:"Home",coleccion:"The collection",deportes:"Sports",mundo:"The museum in the world",sobre:"About",colabora:"Contribute",contacto:"Contact"},
+heroT:"Every jersey holds a story",heroP:"The Women's Sport Museum preserves and tells the story of women athletes through the jerseys its founder collected, one by one, in stadiums around the world.",heroB:"Explore the collection",heroB2:"Contribute to the museum",
+st:["jerseys","athletes","countries represented","sports","clubs and national teams","countries visited"],
+destacadas:"Featured jerseys",ultimas:"Latest additions",verTodas:"See the whole collection",discT:"Sports",piezas:n=>n===1?"1 piece":n+" pieces",prox:"Coming soon",histT:"Stories behind the jerseys",leer:"Read the record",
+ctaT:"Do you have a jersey, a story or a photo?",ctaP:"Athletes, clubs, federations and individuals can add pieces, stories and documents to the museum's heritage.",
+colT:"The collection",colP:"Every piece in the museum. Search by athlete, team or country, and filter by sport, nationality, team, year and competition.",q:"Search athlete, team or country",all:{disc:"All sports",pais:"All nationalities",team:"All teams",year:"All years",comp:"All competitions"},sort:{new:"Newest first",old:"Oldest first"},res:n=>n===1?"1 jersey":n+" jerseys",none:"No jerseys match these filters.",clear:"Clear filters",
+f:{dep:"Athlete",nac:"Nationality",disc:"Sport",team:"Club or national team",num:"Number",pos:"Position",season:"Season",comp:"Competition",acq:"Acquired on",where:"Where it was obtained",venue:"Stadium or venue",type:"Type of piece",inv:"Inventory",added:"Added to the museum"},
+ex:"sample",bio:"About the athlete",hist:"How it reached the museum",rel:"Related pieces",share:"Copy link",copied:"Link copied",copyFail:"Copy the link from the address bar",verDep:"See athlete page",fotoNota:"Museum photo. Front, details and photo with the athlete: still to be uploaded.",
+depCam:"Jerseys in the museum",clubActual:"Current club",nacida:"Born",
+depT:"Sports",depP:"The museum's sports. New ones can be added from the admin panel, without touching the code.",depNone:"No pieces from this sport yet. Do you have a jersey to donate?",
+munT:"The museum in the world",munP:"Two different geographies: where the athletes come from and where the founder met them. In the final version both layers go on an interactive map.",orig:"Where the pieces come from",origP:"Athletes' nationality",vis:"Places visited",visP:"Cities and venues where they were obtained",ver:"See pieces",
+sobreT:"About the museum",
+colaT:"Contribute to the museum",colaP:"The museum grows with every jersey, every story and every document. If you are an athlete, club, national team, federation, agent or institution, or have material to share, write to us.",
+ways:[["Donate a jersey","Match-worn, signed or handed over by the athlete."],["Share a story","Accounts of encounters, trips and competitions."],["Provide documents","Photos, videos, match programmes, certificates."],["Partner with us","Clubs, federations, exhibitions and alliances."]],
+ff:{name:"Name",mail:"Email",pais:"Country",inst:"Institution or team",tipo:"Type of contribution",msg:"Message",fotos:"Attached photos",fotosH:"Optional. Up to 5 images.",send:"Send",opt:"Optional"},
+tipos:["Donate a jersey","Share a story","Provide documents","Institutional partnership","Other"],
+sentT:"Thank you! In the prototype the message is not sent; on the final site it reaches the museum's admin panel.",
+contT:"Contact",contP:"General enquiries, press, institutional proposals and collaboration requests.",ctipos:["General enquiry","Press","Institutional proposal","Collaboration"],motivo:"Reason",redes:"Social media",redesP:"The museum's Instagram, X, TikTok and YouTube: links to be defined.",
+foot:"MDF · Women's Sport Museum"}};
+
+const PAIS={es:{es:"España",en:"Spain"},co:{es:"Colombia",en:"Colombia"},dk:{es:"Dinamarca",en:"Denmark"},ar:{es:"Argentina",en:"Argentina"},gb:{es:"Inglaterra",en:"England"},ch:{es:"Suiza",en:"Switzerland"},ec:{es:"Ecuador",en:"Ecuador"},us:{es:"Estados Unidos",en:"United States"},de:{es:"Alemania",en:"Germany"}};
+const DISC=[{id:"futbol",es:"Fútbol",en:"Football"},{id:"hockey",es:"Hockey sobre césped",en:"Field hockey"},{id:"handball",es:"Handball",en:"Handball"}];
+const TEAM={esp:{es:"Selección de España",en:"Spain national team",pais:"es",disc:"futbol"},fcb:{es:"FC Barcelona",en:"FC Barcelona",pais:"es",disc:"futbol"},col:{es:"Selección de Colombia",en:"Colombia national team",pais:"co",disc:"futbol"},den:{es:"Selección de Dinamarca",en:"Denmark national team",pais:"dk",disc:"futbol"},leo:{es:"Las Leonas (Argentina)",en:"Las Leonas (Argentina)",pais:"ar",disc:"hockey"}};
+const COMP={euro25:{es:"Eurocopa Femenina 2025",en:"Women's EURO 2025"},euro22:{es:"Eurocopa Femenina 2022",en:"Women's EURO 2022"},ligaf:{es:"Liga F 2023/24",en:"Liga F 2023/24"},copa25:{es:"Copa América Femenina 2025",en:"Women's Copa América 2025"},wc10:{es:"Mundial de Hockey 2010",en:"2010 Hockey World Cup"}};
+const TIPO={entregada:{es:"Entregada por la deportista",en:"Handed over by the athlete"}};
+const POS={mc:{es:"Mediocampista",en:"Midfielder"},mco:{es:"Mediocampista ofensiva",en:"Attacking midfielder"},del:{es:"Delantera",en:"Forward"},vol:{es:"Volante",en:"Midfielder"}};
+
+const DEP=[
+{id:"alexia-putellas",name:"Alexia Putellas",pais:"es",born:"1994-02-04",bornPlace:"Mollet del Vallès",club:{es:"London City Lionesses",en:"London City Lionesses"},
+ bio:{es:"Mediocampista, dos veces Balón de Oro y campeona del mundo con España en 2023. En el FC Barcelona (2012–2026) se convirtió en la máxima goleadora de la historia del club, con 232 goles y 38 títulos, entre ellos cuatro Champions League. En julio de 2026 se sumó al London City Lionesses. Es una de las grandes voces por la igualdad en el fútbol.",en:"Midfielder, two-time Ballon d'Or winner and world champion with Spain in 2023. At FC Barcelona (2012–2026) she became the club's all-time top scorer, with 232 goals and 38 trophies, including four Champions Leagues. In July 2026 she joined London City Lionesses. She is one of the leading voices for equality in football."}},
+{id:"patri-guijarro",name:"Patri Guijarro",pais:"es",born:"1998-05-17",bornPlace:"Palma de Mallorca",club:{es:"FC Barcelona",en:"FC Barcelona"},
+ bio:{es:"Mediocentro del FC Barcelona desde 2015, cuando llegó con 17 años desde el Collerense. Fue la primera mujer en completar su formación en La Masia. Organiza el juego del equipo y tiene mucha llegada al gol. Con España ganó, entre otros títulos, la UEFA Women's Nations League.",en:"FC Barcelona midfielder since 2015, when she arrived aged 17 from Collerense. She was the first woman to complete her schooling at La Masia. She runs the team's play and gets into scoring positions. With Spain she has won, among other titles, the UEFA Women's Nations League."}},
+{id:"leicy-santos",name:"Leicy Santos",pais:"co",born:"1996-05-16",club:{es:"Washington Spirit (NWSL)",en:"Washington Spirit (NWSL)"},
+ bio:{es:"Mediocampista ofensiva colombiana. Creció en el Córdoba rural y de adolescente se mudó a Bogotá para jugar en Club Besser, donde ayudó a formar el equipo femenino. Hoy usa la 10 del Washington Spirit en la NWSL de Estados Unidos y la 10 de su selección.",en:"Colombian attacking midfielder. She grew up in rural Córdoba and moved to Bogotá as a teenager to play for Club Besser, where she helped form the women's team. She now wears number 10 for Washington Spirit in the US NWSL and for her national team."}},
+{id:"pernille-harder",name:"Pernille Harder",pais:"dk",born:"1992-11-15",club:{es:"Bayern Múnich",en:"Bayern Munich"},
+ bio:{es:"Delantera y mediapunta danesa, máxima goleadora histórica de su selección. Brilló en el Wolfsburg y el Chelsea, y desde 2023 juega en el Bayern Múnich, con contrato hasta 2028. En Dinamarca lleva la camiseta 10.",en:"Danish forward and attacking midfielder, her country's record goalscorer. She starred at Wolfsburg and Chelsea, and has played for Bayern Munich since 2023, under contract until 2028. She wears number 10 for Denmark."}},
+{id:"marine-russo",name:"Mariné «Nené» Russo",pais:"ar",born:"1980-01-09",bornPlace:"Quilmes",retired:true,
+ bio:{es:"Volante formada en Quilmes Atlético Club. Es una de las cuatro bicampeonas del mundo del hockey argentino (Perth 2002 y Rosario 2010), junto a Luciana Aymar, Soledad García y Claudia Burkart. Ganó el bronce olímpico en Atenas 2004 y Pekín 2008, cuatro Champions Trophy y el oro panamericano de 2007.",en:"Midfielder who came through Quilmes Atlético Club. She is one of the four two-time world champions in Argentine hockey (Perth 2002 and Rosario 2010), alongside Luciana Aymar, Soledad García and Claudia Burkart. She won Olympic bronze in Athens 2004 and Beijing 2008, four Champions Trophies and 2007 Pan American gold."}}];
+
+/* ex: campos con dato de ejemplo, a reemplazar */
+const CAM=[
+{inv:"MDF-0001",dep:"alexia-putellas",team:"esp",num:11,pos:"mc",season:"2025",comp:"euro25",acq:"2025-07-03",city:"Berna",cityEn:"Bern",pais:"ch",venue:"Stadion Wankdorf",type:"entregada",img:"alexia-11",added:"2025-07-10",feat:true,ex:["season","comp","acq","where","venue","type"],
+ story:{es:"La fundadora viajó a Suiza para seguir a la selección española en la Eurocopa. Después del partido en Berna esperó junto a la valla del sector de jugadoras; Alexia se acercó, conversaron unos minutos sobre el museo y le entregó la camiseta que acababa de usar.",en:"The founder travelled to Switzerland to follow Spain at the EURO. After the match in Bern she waited by the players' area; Alexia came over, they talked for a few minutes about the museum and she handed over the jersey she had just worn."}},
+{inv:"MDF-0002",dep:"patri-guijarro",team:"fcb",num:12,pos:"mc",season:"2023/24",comp:"ligaf",acq:"2024-03-16",city:"Sant Joan Despí",cityEn:"Sant Joan Despí",pais:"es",venue:"Estadi Johan Cruyff",type:"entregada",img:"patri-12",added:"2024-03-20",ex:["acq","where","venue","type"],
+ story:{es:"Un sábado de Liga F en el Estadi Johan Cruyff. Al terminar el partido, Patri firmó camisetas para el público y, al enterarse del proyecto, volvió al vestuario a buscar la suya para el museo.",en:"A Liga F Saturday at the Estadi Johan Cruyff. After the match Patri signed jerseys for fans and, when she heard about the project, went back to the dressing room to fetch her own for the museum."}},
+{inv:"MDF-0003",dep:"leicy-santos",team:"col",num:10,pos:"mco",season:"2025",comp:"copa25",acq:"2025-07-26",city:"Quito",cityEn:"Quito",pais:"ec",venue:"Estadio Gonzalo Pozo Ripalda",type:"entregada",img:"santos-10",added:"2025-08-02",feat:true,ex:["season","comp","acq","where","venue","type"],
+ story:{es:"En Quito, durante la Copa América, la fundadora conoció a Leicy en la salida del estadio. La 10 de Colombia escuchó la idea de un museo dedicado a las jugadoras y le regaló su camiseta.",en:"In Quito, during the Copa América, the founder met Leicy outside the stadium. Colombia's number 10 listened to the idea of a museum devoted to women players and gave her the jersey."}},
+{inv:"MDF-0004",dep:"pernille-harder",team:"den",num:10,pos:"del",season:"2022",comp:"euro22",acq:"2022-07-08",city:"Londres",cityEn:"London",pais:"gb",venue:"Brentford Community Stadium",type:"entregada",img:"harder-10",photo:"frente",added:"2022-07-15",ex:["acq","type"],
+ story:{es:"La camiseta lleva estampado el partido: Alemania vs. Dinamarca, 8 de julio de 2022, Londres. Fue el debut de ambas selecciones en la Eurocopa, ganado 4-0 por Alemania ante 15.746 espectadores. Pese a la derrota, Harder se tomó un momento para la fundadora y le dejó su 10.",en:"The jersey is printed with the match: Germany vs Denmark, 8 July 2022, London. It was both teams' EURO opener, won 4-0 by Germany in front of 15,746 fans. Despite the defeat, Harder took a moment for the founder and gave her the number 10."}},
+{inv:"MDF-0005",dep:"marine-russo",team:"leo",num:19,pos:"vol",season:"2010",comp:"wc10",acq:"2010-09-11",city:"Rosario",cityEn:"Rosario",pais:"ar",venue:"Estadio Mundialista de Hockey",type:"entregada",img:"russo-19",added:"2025-11-20",feat:true,ex:["season","comp","acq","where","venue","type"],
+ story:{es:"Una pieza de una Leona histórica. Nené Russo, bicampeona del mundo, la entregó a la fundadora para que su historia forme parte del museo. El relato completo del encuentro está por escribirse.",en:"A piece from a legendary Leona. Nené Russo, two-time world champion, gave it to the founder so that her story becomes part of the museum. The full account of the encounter is still to be written."}}];
+
+let L="es";
+try{const s=localStorage.getItem("mdf-lang");if(s==="es"||s==="en")L=s;else if(!(navigator.language||"es").toLowerCase().startsWith("es"))L="en";}catch(e){if(!(navigator.language||"es").toLowerCase().startsWith("es"))L="en";}
+const t=()=>T[L];
+const tr=o=>o?(o[L]??o.es):"";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dep=id=>DEP.find(d=>d.id===id);
+const slug=c=>c.inv.toLowerCase();
+const disc=c=>TEAM[c.team].disc;
+const year=c=>c.season.slice(0,4);
+const fmtDate=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString(L==="es"?"es-AR":"en-GB",{day:"numeric",month:"long",year:"numeric"})}catch(e){return d}};
+const ex=(c,k)=>c.ex&&c.ex.includes(k)?`<span class="ex">${esc(t().ex)}</span>`:"";
+const city=c=>L==="es"?c.city:c.cityEn;
+const byNew=(a,b)=>b.added.localeCompare(a.added);
+
+function card(c){const d=dep(c.dep);return `<a class="card" href="#pieza-${slug(c)}"><div class="ph"><img src="img/${c.img}-sm.webp" alt="${esc(d.name)}, ${esc(tr(TEAM[c.team]))}" loading="lazy"><span class="num">${c.num}</span></div><div class="cap"><h3>${esc(d.name)}</h3><p>${esc(tr(TEAM[c.team]))} · ${esc(c.season)}</p><p class="inv">${c.inv}</p></div></a>`}
+
+function stats(){const s=[CAM.length,new Set(CAM.map(c=>c.dep)).size,new Set(CAM.map(c=>dep(c.dep).pais)).size,new Set(CAM.map(disc)).size,new Set(CAM.map(c=>c.team)).size,new Set(CAM.map(c=>c.pais)).size];return `<div class="stats">${s.map((n,i)=>`<div><b>${n}</b><span>${esc(t().st[i])}</span></div>`).join("")}</div>`}
+
+function vInicio(){const x=t();const feat=CAM.filter(c=>c.feat);const wall=[...CAM].sort(byNew);
+return `<section class="band"><div class="wrap hero"><div><h1>${esc(x.heroT)}</h1><p class="lead">${esc(x.heroP)}</p><div class="actions"><a class="btn" href="#coleccion">${esc(x.heroB)}</a><a class="btn ghost" href="#colabora">${esc(x.heroB2)}</a></div></div>
+<div class="wall">${wall.slice(0,5).map(c=>`<a href="#pieza-${slug(c)}"><img src="img/${c.img}-sm.webp" alt="${esc(dep(c.dep).name)}"><span>${esc(dep(c.dep).name.split(" ")[0])} ${c.num}</span></a>`).join("")}<a href="#coleccion" class="more"><b>${CAM.length}</b><em>${esc(x.verTodas)} →</em></a></div></div></section>
+<section class="band" style="padding-top:12px"><div class="wrap">${stats()}</div></section>
+<section class="band alt"><div class="wrap"><div class="sechead"><h2>${esc(x.destacadas)}</h2><a href="#coleccion">${esc(x.verTodas)} →</a></div><div class="grid">${feat.map(card).join("")}</div></div></section>
+<section class="band"><div class="wrap"><div class="sechead"><h2>${esc(x.ultimas)}</h2></div><div class="grid">${[...CAM].sort(byNew).slice(0,4).map(card).join("")}</div></div></section>
+<section class="band alt"><div class="wrap"><div class="sechead"><h2>${esc(x.discT)}</h2></div>${discTiles()}</div></section>
+<section class="band"><div class="wrap"><div class="sechead"><h2>${esc(x.histT)}</h2></div><div class="stories">${[...CAM].sort(byNew).slice(0,3).map(c=>`<a class="story" href="#pieza-${slug(c)}"><h3>${esc(dep(c.dep).name)}, ${esc(city(c))}</h3><p>${esc(tr(c.story))}</p><span style="color:var(--mag2);font-weight:600">${esc(x.leer)} →</span></a>`).join("")}</div></div></section>
+<section class="band"><div class="wrap"><div class="cta"><div><h2>${esc(x.ctaT)}</h2><p style="margin-top:10px;font-size:17px">${esc(x.ctaP)}</p></div><div><a class="btn" href="#colabora">${esc(x.heroB2)}</a></div></div></div></section>`}
+
+function discTiles(){return `<div class="disc">${DISC.map(d=>{const n=CAM.filter(c=>disc(c)===d.id).length;return `<a href="#deporte-${d.id}"><b>${esc(tr(d))}</b><span>${n?esc(t().piezas(n)):esc(t().prox)}</span><i>${n||"·"}</i></a>`}).join("")}</div>`}
+
+const F={q:"",disc:"",pais:"",team:"",year:"",comp:"",sort:"new"};
+function opts(list,cur,all){return `<option value="">${esc(all)}</option>`+list.map(([v,l])=>`<option value="${esc(v)}"${v===cur?" selected":""}>${esc(l)}</option>`).join("")}
+function vColeccion(){const x=t();const uniq=a=>[...new Set(a)];
+const paises=uniq(CAM.map(c=>dep(c.dep).pais)).map(p=>[p,tr(PAIS[p])]).sort((a,b)=>a[1].localeCompare(b[1]));
+const teams=uniq(CAM.map(c=>c.team)).map(k=>[k,tr(TEAM[k])]).sort((a,b)=>a[1].localeCompare(b[1]));
+const years=uniq(CAM.map(year)).sort().reverse().map(y=>[y,y]);
+const comps=uniq(CAM.map(c=>c.comp)).map(k=>[k,tr(COMP[k])]);
+const discs=DISC.map(d=>[d.id,tr(d)]);
+return `<section class="band"><div class="wrap"><h1>${esc(x.colT)}</h1><p class="lead" style="color:var(--mute);margin-top:10px;max-width:60ch">${esc(x.colP)}</p>
+<div class="filters"><input class="q" id="fq" type="search" placeholder="${esc(x.q)}" value="${esc(F.q)}" aria-label="${esc(x.q)}">
+<select id="fdisc" aria-label="${esc(x.f.disc)}">${opts(discs,F.disc,x.all.disc)}</select>
+<select id="fpais" aria-label="${esc(x.f.nac)}">${opts(paises,F.pais,x.all.pais)}</select>
+<select id="fteam" aria-label="${esc(x.f.team)}">${opts(teams,F.team,x.all.team)}</select>
+<select id="fyear" aria-label="${esc(x.f.season)}">${opts(years,F.year,x.all.year)}</select>
+<select id="fcomp" aria-label="${esc(x.f.comp)}">${opts(comps,F.comp,x.all.comp)}</select>
+<select id="fsort" aria-label="Orden"><option value="new"${F.sort==="new"?" selected":""}>${esc(x.sort.new)}</option><option value="old"${F.sort==="old"?" selected":""}>${esc(x.sort.old)}</option></select></div>
+<div id="cres"></div></div></section>`}
+function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
+function drawRes(){const x=t();const q=norm(F.q.trim());
+let r=CAM.filter(c=>{const d=dep(c.dep);if(F.disc&&disc(c)!==F.disc)return false;if(F.pais&&d.pais!==F.pais)return false;if(F.team&&c.team!==F.team)return false;if(F.year&&year(c)!==F.year)return false;if(F.comp&&c.comp!==F.comp)return false;
+ if(q){const dz=DISC.find(z=>z.id===disc(c));const hay=norm([d.name,TEAM[c.team].es,TEAM[c.team].en,PAIS[d.pais].es,PAIS[d.pais].en,dz.es,dz.en,COMP[c.comp].es,COMP[c.comp].en,c.season,c.inv].join(" "));if(!q.split(/\s+/).every(w=>hay.includes(w)))return false}return true});
+r.sort(byNew);if(F.sort==="old")r.reverse();
+const el=document.getElementById("cres");if(!el)return;
+el.innerHTML=`<p class="count">${esc(x.res(r.length))}</p>`+(r.length?`<div class="grid">${r.map(card).join("")}</div>`:`<div class="empty"><p>${esc(x.none)}</p><button class="btn ghost" id="fclear" type="button">${esc(x.clear)}</button></div>`);
+const b=document.getElementById("fclear");if(b)b.onclick=()=>{Object.assign(F,{q:"",disc:"",pais:"",team:"",year:"",comp:""});render()}}
+function bindCol(){[["fq","q"],["fdisc","disc"],["fpais","pais"],["fteam","team"],["fyear","year"],["fcomp","comp"],["fsort","sort"]].forEach(([id,k])=>{const e=document.getElementById(id);if(e){e.addEventListener("input",()=>{F[k]=e.value;drawRes()})}});drawRes()}
+
+function vPieza(id){const x=t();const c=CAM.find(c=>slug(c)===id);if(!c)return vInicio();const d=dep(c.dep);const tm=TEAM[c.team];const f=x.f;
+const row=(k,v,e)=>v?`<dt>${esc(k)}</dt><dd>${v}${e||""}</dd>`:"";
+const rel=CAM.filter(o=>o!==c).map(o=>({o,s:(o.dep===c.dep?8:0)+(o.team===c.team?4:0)+(o.comp===c.comp?3:0)+(dep(o.dep).pais===d.pais?2:0)+(disc(o)===disc(c)?1:0)})).sort((a,b)=>b.s-a.s).slice(0,4).map(a=>a.o);
+const dname=tr(DISC.find(z=>z.id===tm.disc));
+return `<section class="band"><div class="wrap"><p class="crumbs"><a href="#coleccion">${esc(x.nav.coleccion)}</a> / ${c.inv}</p>
+<div class="piece"><div class="gal"><div class="main"><img src="img/${c.img}.webp" alt="${esc(d.name)}, ${esc(tr(tm))}, ${c.num}"></div><p class="note">${esc(x.fotoNota)}</p></div>
+<div><div class="label"><span class="bignum" aria-hidden="true">${c.num}</span><h1>${esc(d.name)}</h1><p class="team">${esc(tr(tm))} · ${esc(dname)}</p>
+<dl class="f">${row(f.inv,c.inv)}${row(f.num,c.num)}${row(f.pos,esc(tr(POS[c.pos])))}${row(f.nac,esc(tr(PAIS[d.pais])))}${row(f.season,esc(c.season),ex(c,"season"))}${row(f.comp,esc(tr(COMP[c.comp])),ex(c,"comp"))}${row(f.type,esc(tr(TIPO[c.type])),ex(c,"type"))}${row(f.acq,esc(fmtDate(c.acq)),ex(c,"acq"))}${row(f.where,esc(city(c)+", "+tr(PAIS[c.pais])),ex(c,"where"))}${row(f.venue,esc(c.venue),ex(c,"venue"))}${row(f.added,esc(fmtDate(c.added)))}</dl>
+<div class="actions"><a class="btn ghost" href="#deportista-${d.id}">${esc(x.verDep)}</a><button class="btn" id="share" type="button">${esc(x.share)}</button><span class="toast" id="toast" role="status"></span></div></div></div></div>
+<div class="prose"><h2>${esc(x.hist)}</h2><p>${esc(tr(c.story))}${c.ex&&c.ex.length?` <span class="ex">${esc(x.ex)}</span>`:""}</p><h2>${esc(x.bio)}</h2><p>${esc(tr(d.bio))}</p></div>
+</div></section>
+<section class="band alt"><div class="wrap"><div class="sechead"><h2>${esc(x.rel)}</h2></div><div class="grid">${rel.map(card).join("")}</div></div></section>`}
+function bindPieza(){const b=document.getElementById("share");if(!b)return;b.onclick=async()=>{const el=document.getElementById("toast");try{await navigator.clipboard.writeText(location.href);el.textContent=t().copied}catch(e){el.textContent=t().copyFail}}}
+
+function vDeportista(id){const x=t();const d=dep(id);if(!d)return vInicio();const cs=CAM.filter(c=>c.dep===id);
+return `<section class="band"><div class="wrap"><p class="crumbs"><a href="#coleccion">${esc(x.nav.coleccion)}</a> / ${esc(d.name)}</p><div class="ath"><div><h1>${esc(d.name)}</h1>
+<p style="margin-top:16px"><span class="tag m">${esc(tr(PAIS[d.pais]))}</span>${cs.map(c=>`<span class="tag">${esc(tr(DISC.find(z=>z.id===disc(c))))}</span>`).filter((v,i,a)=>a.indexOf(v)===i).join("")}${d.retired?`<span class="tag">${L==="es"?"Retirada":"Retired"}</span>`:""}</p>
+<dl class="f" style="margin-top:14px">${`<dt>${esc(x.nacida)}</dt><dd>${esc(fmtDate(d.born))}${d.bornPlace?", "+esc(d.bornPlace):""}</dd>`}${d.club?`<dt>${esc(x.clubActual)}</dt><dd>${esc(tr(d.club))}</dd>`:""}</dl></div>
+<div class="prose"><p>${esc(tr(d.bio))}</p></div></div></div></section>
+<section class="band alt"><div class="wrap"><div class="sechead"><h2>${esc(x.depCam)}</h2></div><div class="grid">${cs.map(card).join("")}</div></div></section>`}
+
+function vDeportes(){const x=t();return `<section class="band"><div class="wrap"><h1>${esc(x.depT)}</h1><p class="lead" style="color:var(--mute);margin:10px 0 26px;max-width:60ch">${esc(x.depP)}</p>${discTiles()}</div></section>`}
+function vDeporte(id){const x=t();const d=DISC.find(z=>z.id===id);if(!d)return vDeportes();const cs=CAM.filter(c=>disc(c)===id).sort(byNew);
+return `<section class="band"><div class="wrap"><p class="crumbs"><a href="#deportes">${esc(x.nav.deportes)}</a> / ${esc(tr(d))}</p><h1>${esc(tr(d))}</h1><p class="count" style="margin-top:10px">${cs.length?esc(x.res(cs.length)):""}</p>${cs.length?`<div class="grid">${cs.map(card).join("")}</div>`:`<div class="empty"><p>${esc(x.depNone)}</p><a class="btn" href="#colabora">${esc(x.heroB2)}</a></div>`}</div></section>`}
+
+function vMundo(){const x=t();const grp=(key,lab)=>{const m={};CAM.forEach(c=>{const k=key(c);(m[k]=m[k]||[]).push(c)});return Object.entries(m).map(([k,cs])=>({k,cs,lab:lab(k,cs)})).sort((a,b)=>b.cs.length-a.cs.length||a.lab.localeCompare(b.lab))};
+const o=grp(c=>dep(c.dep).pais,k=>tr(PAIS[k]));const v=grp(c=>c.pais,k=>tr(PAIS[k]));
+const li=(g,sub)=>`<li><div>${esc(g.lab)}<small>${esc(sub(g))}</small></div><a href="#pieza-${slug(g.cs[0])}">${esc(x.piezas(g.cs.length))} →</a></li>`;
+return `<section class="band"><div class="wrap"><h1>${esc(x.munT)}</h1><p class="lead" style="color:var(--mute);margin:10px 0 26px;max-width:62ch">${esc(x.munP)}</p><div class="world">
+<section><h2><span class="k" style="background:var(--mag)"></span>${esc(x.orig)}</h2><p style="color:var(--mute)">${esc(x.origP)}</p><ul>${o.map(g=>li(g,g=>g.cs.map(c=>dep(c.dep).name).join(", "))).join("")}</ul></section>
+<section><h2><span class="k" style="background:#fff"></span>${esc(x.vis)}</h2><p style="color:var(--mute)">${esc(x.visP)}</p><ul>${v.map(g=>li(g,g=>g.cs.map(c=>city(c)+" · "+c.venue).join(" / "))).join("")}</ul></section></div></div></section>`}
+
+function vSobre(){const x=t();const es=L==="es";return `<section class="band"><div class="wrap prose"><h1>${esc(x.sobreT)}</h1>
+<p style="margin-top:18px">${es?"El Museo del Deporte Femenino nació de una costumbre: al terminar cada partido, su fundadora se acercaba a las jugadoras para conocerlas y contarles su idea. Muchas le entregaron su camiseta. Hoy la colección reúne cerca de 200 piezas de fútbol, hockey sobre césped y handball, de clubes y selecciones de todo el mundo.":"The Women's Sport Museum was born from a habit: after every match, its founder went over to meet the players and tell them about her idea. Many handed her their jersey. Today the collection holds about 200 pieces from football, field hockey and handball, from clubs and national teams around the world."} <span class="ex">${esc(x.ex)}</span></p>
+<h2>${es?"La fundadora":"The founder"}</h2><p>${es?"Viaja a competencias internacionales, conoce a las deportistas y documenta cada encuentro. Texto de presentación a completar por ella.":"She travels to international competitions, meets the athletes and documents each encounter. Introduction to be written by her."} <span class="ex">${esc(x.ex)}</span></p>
+<h2>${es?"Misión, visión y valores":"Mission, vision and values"}</h2>
+<div class="vals"><div><h3>${es?"Misión":"Mission"}</h3><p>${es?"Preservar, documentar y difundir la memoria del deporte femenino a través de sus piezas y sus historias.":"To preserve, document and share the memory of women's sport through its pieces and stories."}</p></div><div><h3>${es?"Visión":"Vision"}</h3><p>${es?"Ser un referente internacional de la memoria del deporte femenino.":"To become an international reference for the memory of women's sport."}</p></div><div><h3>${es?"Valores":"Values"}</h3><p>${es?"Respeto por las deportistas, rigor en la procedencia, acceso abierto.":"Respect for the athletes, rigour on provenance, open access."}</p></div></div>
+<h2>${es?"Por qué preservar esta memoria":"Why preserve this memory"}</h2><p>${es?"Durante décadas, el deporte femenino quedó fuera de los archivos y las vitrinas. Cada camiseta es una prueba material de carreras, logros y encuentros que merecen ser contados.":"For decades women's sport was left out of archives and display cases. Every jersey is material evidence of careers, achievements and encounters that deserve to be told."}</p></div></section>`}
+
+function formFields(tipos){const x=t(),f=x.ff;return `<form class="form" id="frm" novalidate>
+<label>${esc(f.name)}<input name="n" required autocomplete="name"></label><label>${esc(f.mail)}<input name="e" type="email" required autocomplete="email"></label>
+<label>${esc(f.pais)}<input name="p" autocomplete="country-name"></label><label>${esc(f.inst)} <span class="hint">${esc(f.opt)}</span><input name="i"></label>
+<label class="full">${esc(tipos[0])}<select name="t">${tipos[1].map(o=>`<option>${esc(o)}</option>`).join("")}</select></label>
+<label class="full">${esc(f.msg)}<textarea name="m" required></textarea></label>
+${tipos[2]?`<label class="full">${esc(f.fotos)} <span class="hint">${esc(f.fotosH)}</span><input name="f" type="file" accept="image/*" multiple></label>`:""}
+<div class="full"><button class="btn" type="submit">${esc(f.send)}</button></div></form><div id="sent" role="status"></div>`}
+function bindForm(){const fm=document.getElementById("frm");if(!fm)return;fm.addEventListener("submit",e=>{e.preventDefault();const bad=[...fm.querySelectorAll("[required]")].filter(i=>!i.value.trim()||(i.type==="email"&&!/^\S+@\S+\.\S+$/.test(i.value)));bad.forEach(i=>i.style.borderColor="var(--mag)");if(bad.length){bad[0].focus();return}document.getElementById("sent").innerHTML=`<div class="ok">${esc(t().sentT)}</div>`;fm.reset()})}
+function vColabora(){const x=t();return `<section class="band"><div class="wrap"><h1>${esc(x.colaT)}</h1><p class="lead" style="color:#d4d4d8;margin-top:12px;max-width:62ch;font-size:18px">${esc(x.colaP)}</p>
+<div class="ways">${x.ways.map(w=>`<div><b>${esc(w[0])}</b><span>${esc(w[1])}</span></div>`).join("")}</div>${formFields([x.ff.tipo,x.tipos,true])}</div></section>`}
+function vContacto(){const x=t();return `<section class="band"><div class="wrap"><h1>${esc(x.contT)}</h1><p class="lead" style="color:#d4d4d8;margin:12px 0 26px;max-width:62ch;font-size:18px">${esc(x.contP)}</p>${formFields([x.motivo,x.ctipos,false])}
+<h2 style="margin-top:40px;font-size:30px">${esc(x.redes)}</h2><p style="color:var(--mute)">${esc(x.redesP)}</p></div></section>`}
+
+const NAV=["inicio","coleccion","deportes","mundo","sobre","colabora","contacto"];
+function render(){const h=(location.hash||"#inicio").slice(1);const x=t();document.documentElement.lang=L;
+document.getElementById("proto").textContent=x.proto;document.getElementById("foot").textContent=x.foot;
+document.getElementById("l-es").className=L==="es"?"on":"";document.getElementById("l-en").className=L==="en"?"on":"";
+const sec=h.startsWith("pieza-")?"coleccion":h.startsWith("deportista-")?"coleccion":h.startsWith("deporte-")?"deportes":h;
+document.getElementById("nav").innerHTML=NAV.map(k=>`<a href="#${k}" class="${k===sec?"on":""}">${esc(x.nav[k])}</a>`).join("");
+let html;
+if(h.startsWith("pieza-"))html=vPieza(h.slice(6));else if(h.startsWith("deportista-"))html=vDeportista(h.slice(11));else if(h.startsWith("deporte-"))html=vDeporte(h.slice(8));
+else html=({coleccion:vColeccion,deportes:vDeportes,mundo:vMundo,sobre:vSobre,colabora:vColabora,contacto:vContacto}[h]||vInicio)();
+document.getElementById("app").innerHTML=html;
+if(h==="coleccion")bindCol();if(h.startsWith("pieza-"))bindPieza();if(h==="colabora"||h==="contacto")bindForm();
+const a=document.querySelector("nav.main a.on");if(a&&a.scrollIntoView)a.scrollIntoView({block:"nearest",inline:"nearest"})}
+let lastHash=location.hash;
+window.addEventListener("hashchange",()=>{render();if(location.hash!==lastHash)window.scrollTo(0,0);lastHash=location.hash});
+const setL=v=>{L=v;try{localStorage.setItem("mdf-lang",v)}catch(e){}render()};
+document.getElementById("l-es").onclick=()=>setL("es");document.getElementById("l-en").onclick=()=>setL("en");
+render();
+}
+</script>
+</body>
 </html>
